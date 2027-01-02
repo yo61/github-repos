@@ -62,14 +62,17 @@ jobs:
           chmod +x /usr/local/bin/terraform-docs
           terraform-docs --version
 
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+        with:
+          install_args: github:jdx/arbitre
       # The root declares no backend, so terraform_validate needs no state
       # address or API key.
       - uses: j178/prek-action@4e14d07f9231acabce116ccfca13b13dd9755ece # v3.0.0
         env:
           # renovate: datasource=github-releases depName=j178/prek extractVersion=^v(?<version>.+)$
           PREK_VERSION: 0.6.2
-          # jactionlint's online rules (yo61/global decisions/2026-10-17-retire-zizmor.md).
-          JACTIONLINT_ONLINE: 1
+          # arbitre's online rules (yo61/global decisions/2026-10-17-retire-zizmor.md).
+          ARBITRE_ONLINE: 1
           GITHUB_TOKEN: ${{ github.token }}
         with:
           prek-version: ${{ env.PREK_VERSION }}

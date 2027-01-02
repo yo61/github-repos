@@ -46,10 +46,15 @@ repos:
       - id: terraform_fmt
       - id: terraform_docs
 
-  - repo: https://github.com/jdx/jactionlint
-    rev: e96132ce6c8d7f0053b56b652f86d8b5ae3e8ef5 # frozen: v3.1.0
+  # arbitre publishes no hooks of its own; mise.toml pins the version.
+  - repo: local
     hooks:
-      - id: jactionlint
+      - id: arbitre
+        name: Lint GitHub Actions files
+        entry: arbitre
+        language: system
+        types: [yaml]
+        files: ^(\.github/workflows/|\.github/dependabot\.ya?ml$|(.*/)?action\.ya?ml$)
 
   - repo: local
     hooks:
